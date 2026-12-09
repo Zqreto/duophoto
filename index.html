@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1c1632">
+  <title>Foto a Dúo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">Foto a Dúo<span aria-hidden="true">✦</span></a>
+    <span class="top-note">Cabina de fotos a distancia</span>
+  </header>
+
+  <main class="layout">
+    <section class="intro" id="intro">
+      <h1>Dos lugares.<br>Una <em>foto.</em></h1>
+      <p class="description">Haz tres poses e invita a alguien a recrearlas. Al final, los dos se llevan la misma tira de fotos.</p>
+      <button class="button primary" id="enter" type="button">Crear sala</button>
+      <p class="notice" id="setup" hidden>Para abrir una sala, conecta Supabase siguiendo la guía incluida.</p>
+    </section>
+
+    <section class="controls" id="controls" hidden aria-labelledby="room-title">
+      <h1 id="room-title">La cabina</h1>
+      <p class="description" id="status" role="status" aria-live="polite">Abriendo sala…</p>
+      <div class="actions">
+        <button class="button secondary" id="invite" type="button" hidden>Copiar invitación</button>
+        <button class="button primary" id="camera" type="button" hidden>Activar cámara</button>
+        <button class="button primary" id="capture" type="button" hidden>Tomar foto</button>
+        <button class="button secondary" id="cancel" type="button" hidden>Cancelar toma</button>
+        <button class="button primary" id="keep" type="button" hidden>Usar esta foto</button>
+        <button class="button secondary" id="retry" type="button" hidden>Repetir toma</button>
+        <button class="button primary" id="download" type="button" hidden>Descargar tira</button>
+      </div>
+      <input class="invitation" id="invitation" aria-label="Enlace de invitación" readonly hidden>
+      <p class="notice" id="consent" hidden></p>
+      <a class="exit" href="./" id="exit">Salir de la sala</a>
+    </section>
+
+    <section class="booth" aria-label="Cabina de fotos">
+      <div class="film">
+        <div class="viewfinder">
+          <div class="frame frame-left" id="left-frame">
+            <video id="preview" autoplay muted playsinline hidden></video>
+            <img id="left-photo" alt="Foto de la persona anfitriona" hidden>
+            <span class="frame-placeholder" id="left-placeholder" aria-hidden="true">✦</span>
+            <span class="frame-label" id="left-label">Tu cámara</span>
+          </div>
+          <div class="frame frame-right" id="right-frame">
+            <img id="right-photo" alt="Foto de la persona invitada" hidden>
+            <span class="frame-placeholder" id="right-placeholder" aria-hidden="true">✧</span>
+            <span class="frame-label" id="right-label">Invitación</span>
+          </div>
+          <div class="countdown" id="countdown" hidden aria-hidden="true"></div>
+        </div>
+        <div class="strip" aria-label="Fotos de la tira">
+          <button class="shot" type="button" data-shot="0" aria-label="Ver foto 1" disabled><span>01</span></button>
+          <button class="shot" type="button" data-shot="1" aria-label="Ver foto 2" disabled><span>02</span></button>
+          <button class="shot" type="button" data-shot="2" aria-label="Ver foto 3" disabled><span>03</span></button>
+        </div>
+      </div>
+      <p class="footnote">Tres tomas · Una tira para los dos</p>
+    </section>
+    <p class="error" id="error" role="alert" hidden></p>
+  </main>
+
+  <footer class="bottom">Salas de dos personas · Fotos disponibles durante 30 minutos</footer>
+</body>
+</html>
